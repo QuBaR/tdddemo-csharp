@@ -50,4 +50,29 @@ public class BankAccountTests
         // Assert
         Assert.Equal(0m, account.Balance);
     }
+
+    [Fact]
+    public void Withdraw_ValidAmount_DecreasesBalance()
+    {
+        // Arrange
+        var account = new BankAccount();
+        account.Deposit(100m);
+
+        // Act
+        account.Withdraw(30m);
+
+        // Assert
+        Assert.Equal(70m, account.Balance);
+    }
+
+    [Fact]
+    public void Withdraw_InsufficientFunds_ThrowsException()
+    {
+        // Arrange
+        var account = new BankAccount();
+        account.Deposit(50m);
+
+        // Act & Assert
+        Assert.Throws<InvalidOperationException>(() => account.Withdraw(100m));
+    }
 }
