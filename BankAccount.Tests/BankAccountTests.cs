@@ -75,4 +75,25 @@ public class BankAccountTests
         // Act & Assert
         Assert.Throws<InvalidOperationException>(() => account.Withdraw(100m));
     }
+
+    [Fact]
+    public void Withdraw_NegativeAmount_ThrowsException()
+    {
+        // Arrange
+        var account = new BankAccount();
+        account.Deposit(100m);
+
+        // Act & Assert
+        Assert.Throws<ArgumentException>(() => account.Withdraw(-30m));
+    }
+
+    [Fact]
+    public void Withdraw_ZeroAmount_ThrowsException()
+    {
+        // Arrange
+        var account = new BankAccount();
+
+        // Act & Assert
+        Assert.Throws<ArgumentException>(() => account.Withdraw(0m));
+    }
 }

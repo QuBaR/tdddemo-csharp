@@ -1,16 +1,26 @@
-# Steg 5: GREEN - Implementation av Withdraw
+# Steg 6: REFACTOR - Förbättra Withdraw
 
-## 🟢 GRÖNA steget för Withdraw
+## 🔄 REFACTOR-steget för Withdraw
 
-Vi har implementerat `Withdraw()` metoden för att få testerna gröna.
+Vi förbättrar Withdraw-implementationen med validering och fler tester.
 
 ## Vad har gjorts?
 
-Lagt till `Withdraw()` metod i BankAccount:
+### 1. Lagt till nya tester
+
+- `Withdraw_NegativeAmount_ThrowsException` - validerar att negativa belopp inte tillåts
+- `Withdraw_ZeroAmount_ThrowsException` - validerar att noll-belopp inte tillåts
+
+### 2. Förbättrad Withdraw-metod
 
 ```csharp
 public void Withdraw(decimal amount)
 {
+    if (amount <= 0)
+    {
+        throw new ArgumentException("Withdrawal amount must be positive", nameof(amount));
+    }
+
     if (amount > Balance)
     {
         throw new InvalidOperationException("Insufficient funds");
@@ -20,15 +30,13 @@ public void Withdraw(decimal amount)
 }
 ```
 
-## 💡 Implementation
+## 💡 Förbättringar
 
-Koden är enkel men funktionell:
-- Kontrollerar att det finns tillräckligt med pengar på kontot
-- Kastar `InvalidOperationException` om saldo är för lågt
-- Minskar balansen med uttaget belopp
-
-Notera att vi INTE kontrollerar om `amount` är negativt eller noll ännu.
-Våra tester kräver inte det, så vi implementerar det inte (TDD-principen!).
+- **Validering först**: Kollar om amount är positivt INNAN vi kollar saldo
+- **Konsekvent med Deposit**: Båda metoderna validerar nu negativa belopp
+- **Tydliga felmeddelanden**: Olika exceptions för olika feltyper
+  - `ArgumentException` för ogiltiga argument (negativa/noll belopp)
+  - `InvalidOperationException` för otillåtna operationer (insufficient funds)
 
 ## Vad ska du göra?
 
@@ -37,46 +45,46 @@ Våra tester kräver inte det, så vi implementerar det inte (TDD-principen!).
 ### 2. Bygg projektet
 
 - Tryck `Ctrl+Shift+B`
-- **Nu ska det kompilera!** ✅
+- Kompilerar utan fel ✅
 
 ### 3. Kör ALLA tester
 
 - Öppna **Test Explorer** (`Ctrl+E, T`)
 - Kör alla tester
-- **Alla 6 tester ska vara GRÖNA!** 🟢🟢🟢🟢🟢🟢
+- **Alla 8 tester ska vara GRÖNA!** 🟢×8
 
-### 4. Experimentera
+### 4. Jämför med steg 5
 
-Testa att köra enskilda tester:
-- Högerklicka på `Withdraw_ValidAmount_DecreasesBalance` → Run
-- Högerklicka på `Withdraw_InsufficientFunds_ThrowsException` → Run
-
-### 5. Fundera över edge cases
-
-Vad händer om vi anropar:
-```csharp
-account.Withdraw(-50m);  // Negativt belopp?
-account.Withdraw(0m);     // Noll?
+Öppna båda versionerna och se skillnaden:
+```bash
+# I en annan terminal/kommandotolk
+git show step-5-withdraw-green:BankAccount/BankAccount.cs
+git show step-6-withdraw-refactor:BankAccount/BankAccount.cs
 ```
-
-Testerna kontrollerar inte detta, så vi har inte implementerat validering för det.
-I nästa steg (refactor) kan vi lägga till detta!
 
 ## 📖 TDD-lärdomar
 
-- **Implementera bara vad testerna kräver** - vi validerar inte negativa belopp än
-- **Testerna driver designen** - vi valde `InvalidOperationException` baserat på testet
-- **Grön stapel = klart** - när alla tester är gröna kan vi stoppa eller refaktorera
+- **Refaktorera i små steg** - vi lade till tester och implementation tillsammans
+- **Tester ger trygghet** - vi kan ändra koden utan att bryta funktionalitet
+- **Edge cases är viktiga** - negativa belopp, noll, insufficient funds
+- **Konsistens** - Deposit och Withdraw validerar på samma sätt
 
-## 🔄 TDD-cykel status
+## 🎯 Andra TDD-cykeln komplett!
 
-1. ❌ RED - Testet fanns men kompilerade inte
-2. ✅ **GREEN** ← Vi är här! Testerna är gröna
-3. 🔄 REFACTOR - Nästa steg
+Vi har nu genomfört två kompletta Red-Green-Refactor cykler:
+1. **Deposit-funktionalitet** (Steg 1-3)
+2. **Withdraw-funktionalitet** (Steg 4-6)
 
 ## Nästa steg
 
-Gå till nästa branch för refaktorering:
+Nu har vi en fungerande BankAccount med grundläggande funktionalitet.
+I nästa steg ska vi titta på mer avancerade scenarier.
+
 ```bash
-git checkout step-6-withdraw-refactor
+git checkout step-7-validation-red
+```
+
+Eller gå till final branch för den kompletta lösningen:
+```bash
+git checkout step-9-final
 ```

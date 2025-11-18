@@ -21,6 +21,11 @@ public class BankAccount
 
     public void Withdraw(decimal amount)
     {
+        if (amount <= 0)
+        {
+            throw new ArgumentException("Withdrawal amount must be positive", nameof(amount));
+        }
+
         if (amount > Balance)
         {
             throw new InvalidOperationException("Insufficient funds");
