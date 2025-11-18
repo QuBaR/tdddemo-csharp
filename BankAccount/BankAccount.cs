@@ -18,4 +18,14 @@ public class BankAccount
 
         Balance += amount;
     }
+
+    public void Withdraw(decimal amount)
+    {
+        if (amount > Balance)
+        {
+            throw new InvalidOperationException("Insufficient funds");
+        }
+
+        Balance -= amount;
+    }
 }

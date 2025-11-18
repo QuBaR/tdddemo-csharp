@@ -1,22 +1,34 @@
-# Steg 4: RED - Test för Withdraw
+# Steg 5: GREEN - Implementation av Withdraw
 
-## 🔴 Tillbaka till RÖDA steget - Ny TDD-cykel
+## 🟢 GRÖNA steget för Withdraw
 
-Vi börjar en NY Red-Green-Refactor cykel för uttag-funktionalitet (Withdraw).
+Vi har implementerat `Withdraw()` metoden för att få testerna gröna.
 
 ## Vad har gjorts?
 
-1. Lagt till två nya tester:
-   - `Withdraw_ValidAmount_DecreasesBalance` - kontrollerar att uttag minskar balansen
-   - `Withdraw_InsufficientFunds_ThrowsException` - kontrollerar att uttag över saldo kastar exception
+Lagt till `Withdraw()` metod i BankAccount:
 
-2. Koden från steg 3 finns kvar (Deposit fungerar fortfarande)
+```csharp
+public void Withdraw(decimal amount)
+{
+    if (amount > Balance)
+    {
+        throw new InvalidOperationException("Insufficient funds");
+    }
 
-## ⚠️ Problemet
+    Balance -= amount;
+}
+```
 
-**Koden kompilerar INTE!**
+## 💡 Implementation
 
-`Withdraw()` metoden finns inte än, så testerna kan inte kompileras.
+Koden är enkel men funktionell:
+- Kontrollerar att det finns tillräckligt med pengar på kontot
+- Kastar `InvalidOperationException` om saldo är för lågt
+- Minskar balansen med uttaget belopp
+
+Notera att vi INTE kontrollerar om `amount` är negativt eller noll ännu.
+Våra tester kräver inte det, så vi implementerar det inte (TDD-principen!).
 
 ## Vad ska du göra?
 
@@ -25,50 +37,46 @@ Vi börjar en NY Red-Green-Refactor cykel för uttag-funktionalitet (Withdraw).
 ### 2. Bygg projektet
 
 - Tryck `Ctrl+Shift+B`
+- **Nu ska det kompilera!** ✅
 
-### 3. Se felen
+### 3. Kör ALLA tester
 
-Du ska se kompileringsfel:
-```
-Error CS1061: 'BankAccount' does not contain a definition for 'Withdraw'
-```
+- Öppna **Test Explorer** (`Ctrl+E, T`)
+- Kör alla tester
+- **Alla 6 tester ska vara GRÖNA!** 🟢🟢🟢🟢🟢🟢
 
-### 4. Reflektera över testerna
+### 4. Experimentera
 
-Innan du går vidare, läs testerna noggrant:
+Testa att köra enskilda tester:
+- Högerklicka på `Withdraw_ValidAmount_DecreasesBalance` → Run
+- Högerklicka på `Withdraw_InsufficientFunds_ThrowsException` → Run
 
+### 5. Fundera över edge cases
+
+Vad händer om vi anropar:
 ```csharp
-[Fact]
-public void Withdraw_ValidAmount_DecreasesBalance()
-{
-    var account = new BankAccount();
-    account.Deposit(100m);
-    account.Withdraw(30m);
-    Assert.Equal(70m, account.Balance);
-}
+account.Withdraw(-50m);  // Negativt belopp?
+account.Withdraw(0m);     // Noll?
 ```
 
-Vad säger testet om hur Withdraw ska fungera?
-- Ta emot ett belopp som parameter
-- Minska balansen med det beloppet
-- Kasta exception om saldo är för lågt
+Testerna kontrollerar inte detta, så vi har inte implementerat validering för det.
+I nästa steg (refactor) kan vi lägga till detta!
 
 ## 📖 TDD-lärdomar
 
-- **En feature i taget** - vi lägger till Withdraw-funktionalitet steg för steg
-- **Testa edge cases direkt** - vi testar både lyckade uttag och fel (insufficient funds)
-- **Bygg på befintlig kod** - Deposit-funktionalitet är kvar och fungerar
+- **Implementera bara vad testerna kräver** - vi validerar inte negativa belopp än
+- **Testerna driver designen** - vi valde `InvalidOperationException` baserat på testet
+- **Grön stapel = klart** - när alla tester är gröna kan vi stoppa eller refaktorera
 
-## 🔄 Vi är i RED-fasen igen
+## 🔄 TDD-cykel status
 
-Detta är början på en ny TDD-cykel:
-1. ❌ **RED** ← Vi är här! Testet kompilerar inte
-2. ✅ GREEN - Kommer härnäst
-3. 🔄 REFACTOR - Sedan förbättring
+1. ❌ RED - Testet fanns men kompilerade inte
+2. ✅ **GREEN** ← Vi är här! Testerna är gröna
+3. 🔄 REFACTOR - Nästa steg
 
 ## Nästa steg
 
-Gå till nästa branch för att implementera Withdraw:
+Gå till nästa branch för refaktorering:
 ```bash
-git checkout step-5-withdraw-green
+git checkout step-6-withdraw-refactor
 ```
